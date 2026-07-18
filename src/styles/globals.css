@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --background: #050505;
+    --foreground: #ffffff;
+  }
+  body {
+    @apply bg-[#f4f4f4] text-[#1a1a1a] dark:bg-[#111111] dark:text-[#f4f4f4] antialiased selection:bg-[#c69c4b] selection:text-white transition-colors duration-500;
+    background: radial-gradient(circle at center, #ffffff 0%, #f0edea 100%);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  body.dark {
+    background: radial-gradient(circle at center, #232326 0%, #111111 100%);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    transition: background 0.5s ease, border 0.5s ease, box-shadow 0.5s ease;
+  }
+  
+  .dark .glass-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+  
+  .glass-button {
+    @apply relative overflow-hidden backdrop-blur-xl border transition-colors duration-300;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-button::before {
+    content: '';
+    @apply absolute inset-0 bg-white opacity-0 transition-opacity duration-300 pointer-events-none;
+  }
+
+  .glass-button:hover::before {
+    @apply opacity-10;
+  }
+  
+  .glass-button-active::before {
+    @apply opacity-20;
+  }
+}
+
+/* Custom scrollbar for history and display */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
