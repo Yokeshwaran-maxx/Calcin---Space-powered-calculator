@@ -24,10 +24,6 @@ const Keypad: React.FC<KeypadProps> = ({
   backspace,
   isRad,
   toggleRad,
-  memoryClear,
-  memoryRecall,
-  memoryAdd,
-  memorySubtract,
   isScientific
 }) => {
   const renderBtn = (label: string | React.ReactNode, action: () => void, type: ButtonType = 'number', colSpan: number = 1) => (
